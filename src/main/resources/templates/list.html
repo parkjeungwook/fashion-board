@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>패션 게시판</title>
+    <link rel="stylesheet" th:href="@{/board.css}">
+</head>
+<body>
+<header><a th:href="@{/board}">STYLE BOARD</a></header>
+<main>
+    <h1>패션 게시판</h1>
+    <p>오늘 입은 코디와 스타일링 팁을 공유해 보세요.</p>
+    <div class="toolbar">
+        <strong>전체 게시글</strong>
+        <a class="button" th:href="@{/board/new}">글쓰기</a>
+    </div>
+    <ul class="posts">
+        <li th:each="post : ${posts}"><a th:href="@{/board/{id}(id=${post.id})}">
+            <span class="category" th:text="${post.category}"></span>
+            <strong th:text="${post.title}"></strong>
+        </a></li>
+    </ul>
+</main>
+</body>
+</html>

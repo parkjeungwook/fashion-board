@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>게시글 보기</title>
+    <link rel="stylesheet" th:href="@{/board.css}">
+</head>
+<body>
+<header><a th:href="@{/board}">STYLE BOARD</a></header>
+<main>
+    <p class="category" th:text="${post.category}"></p>
+    <h1 th:text="${post.title}"></h1>
+    <article class="panel"><p class="post-body" th:text="${post.body}"></p></article>
+    <a th:href="@{/board}">목록으로</a>
+</main>
+</body>
+</html>

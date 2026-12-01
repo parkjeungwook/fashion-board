@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>글쓰기</title>
+    <link rel="stylesheet" th:href="@{/board.css}">
+</head>
+<body>
+<header><a th:href="@{/board}">STYLE BOARD</a></header>
+<main>
+    <h1>글쓰기</h1>
+    <form class="panel" method="post" th:action="@{/board/new}">
+        <p class="error" role="alert" th:if="${error != null}" th:text="${error}"></p>
+        <label for="category">카테고리</label>
+        <select id="category" name="category" required>
+            <option value="">선택해 주세요</option>
+            <option th:each="option : ${categories}" th:value="${option}"
+                    th:selected="${option == category}" th:text="${option}"></option>
+        </select>
+        <label for="title">제목</label>
+        <input id="title" name="title" maxlength="80" th:value="${title}" required>
+        <label for="body">내용</label>
+        <textarea id="body" name="body" rows="9" maxlength="3000" required th:text="${body}"></textarea>
+        <button type="submit">게시하기</button>
+    </form>
+    <a th:href="@{/board}">목록으로</a>
+</main>
+</body>
+</html>
